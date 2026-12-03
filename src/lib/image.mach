@@ -1,7 +1,7 @@
 # the flat public surface of mach-image
 #
-# a bare `use image;` reaches the whole API under one namespace, e.g.
-# image.VERSION, image.Format, image.format_name(...).
+# a consumer's `use image.lib.image;` binds the whole API under one namespace,
+# e.g. image.VERSION, image.Format, image.format_name(...).
 
 use image.codec;
 use image.format;
@@ -13,7 +13,7 @@ use std.types.string.str;
 use std.runtime;
 
 # the mach-image release this source corresponds to
-pub val VERSION: str = "0.8.0";
+pub val VERSION: str = "0.9.0";
 
 fwd format.Format;
 fwd format.format_name;
