@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
+### Changed
+- image builds with mach 7 and is imported by source path, `use image.lib.image`.
+- PNG decodes through mach-deflate's inflate, zlib, adler32 and crc32, which left std in std 10. mach-deflate is a new dependency, selected by release, `^0.1.0`, and pinned at 0.1.0.
+- std is selected by release, `^10.5.0`, and pinned at std 10.5.0, so the release reproduces from its tag.
+- CI and CD run on mach 7.7.0, the oldest compiler std 10.5.0 accepts.
+
+### Fixed
+- Library archives are no longer all named `-target`, each overwriting the last.
+
 ## [0.8.0] - 2026-09-26
 
 ### Changed
