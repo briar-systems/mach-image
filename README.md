@@ -20,7 +20,7 @@ fun width_of(src: *u8, len: usize) u32 {
 Consuming projects add mach-image as a normal Mach dependency:
 
 ```sh
-mach dep add . image --git https://github.com/briar-systems/mach-image --ref branch/main
+mach dep add . image --git https://github.com/briar-systems/mach-image
 ```
 
 ## Scope
