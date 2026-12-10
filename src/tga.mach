@@ -19,8 +19,8 @@ use std.types.option.opt;
 use std.types.result.res;
 use std.types.size.usize;
 
-val TGA_TYPE_TRUECOLOR:     u8    = 2; # uncompressed truecolor
-val TGA_TYPE_TRUECOLOR_RLE: u8    = 10; # run-length encoded truecolor
+val TGA_TYPE_TRUECOLOR:     u8    = 2;   # uncompressed truecolor
+val TGA_TYPE_TRUECOLOR_RLE: u8    = 10;  # run-length encoded truecolor
 val TGA_HEADER_LEN:         usize = 18;
 
 fun read_le16(p: *u8, off: usize) u16 {
@@ -294,17 +294,17 @@ pub fun tga_encode(img: *Image, dst: *u8, dst_len: usize) res[usize, EncodeError
     write_le16(dst, 12, img.width::u16);
     write_le16(dst, 14, img.height::u16);
     dst[16] = 32;
-    dst[17] = 0x28; # bit5 top-to-bottom origin, 8 alpha bits
+    dst[17] = 0x28;  # bit5 top-to-bottom origin, 8 alpha bits
 
     val px_count: usize = img.width::usize * img.height::usize;
     var p:        usize = TGA_HEADER_LEN;
     i = 0;
     for (i < px_count) {
         val base: usize = i * 4;
-        dst[p]     = img.pixels[base + 2]; # B
-        dst[p + 1] = img.pixels[base + 1]; # G
-        dst[p + 2] = img.pixels[base]; # R
-        dst[p + 3] = img.pixels[base + 3]; # A
+        dst[p]     = img.pixels[base + 2];  # B
+        dst[p + 1] = img.pixels[base + 1];  # G
+        dst[p + 2] = img.pixels[base];      # R
+        dst[p + 3] = img.pixels[base + 3];  # A
         p          = p + 4;
         i          = i + 1;
     }
@@ -329,11 +329,11 @@ fun refused(r: res[Image, DecodeError], want: DecodeError) u8 {
 test tga_decode__raw_32bit_top_left {
     var stream: [26]u8 = [26]u8{
         0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        2, 0, # width 2
-        1, 0, # height 1
-        32, 0x20, # 32-bit, top-to-bottom
-        30, 20, 10, 40, # pixel0 BGRA -> RGBA(10,20,30,40)
-        70, 60, 50, 80 # pixel1 BGRA -> RGBA(50,60,70,80)
+        2, 0,            # width 2
+        1, 0,            # height 1
+        32, 0x20,        # 32-bit, top-to-bottom
+        30, 20, 10, 40,  # pixel0 BGRA -> RGBA(10,20,30,40)
+        70, 60, 50, 80   # pixel1 BGRA -> RGBA(50,60,70,80)
     };
     val r: res[Image, DecodeError] = tga_decode(?stream[0], 26, ?tga_pix[0], 4096);
     if (!sel r.ok) { ret 1; }
@@ -347,11 +347,11 @@ test tga_decode__raw_32bit_top_left {
 test tga_decode__raw_24bit_bottom_left_flips_rows {
     var stream: [24]u8 = [24]u8{
         0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        1, 0, # width 1
-        2, 0, # height 2
-        24, 0x00, # 24-bit, bottom-to-top (default origin)
-        33, 22, 11, # storage row 0 (bottom) BGR -> RGB(11,22,33)
-        66, 55, 44 # storage row 1 (top)    BGR -> RGB(44,55,66)
+        1, 0,        # width 1
+        2, 0,        # height 2
+        24, 0x00,    # 24-bit, bottom-to-top (default origin)
+        33, 22, 11,  # storage row 0 (bottom) BGR -> RGB(11,22,33)
+        66, 55, 44   # storage row 1 (top)    BGR -> RGB(44,55,66)
     };
     val r: res[Image, DecodeError] = tga_decode(?stream[0], 24, ?tga_pix[0], 4096);
     if (!sel r.ok) { ret 1; }
@@ -366,11 +366,11 @@ test tga_decode__raw_24bit_bottom_left_flips_rows {
 test tga_decode__rle_32bit {
     var stream: [28]u8 = [28]u8{
         0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        4, 0, # width 4
-        1, 0, # height 1
-        32, 0x20, # 32-bit, top-to-bottom
-        0x82, 30, 20, 10, 40, # RLE packet: 3 x RGBA(10,20,30,40)
-        0x00, 70, 60, 50, 80 # raw packet: 1 x RGBA(50,60,70,80)
+        4, 0,                  # width 4
+        1, 0,                  # height 1
+        32, 0x20,              # 32-bit, top-to-bottom
+        0x82, 30, 20, 10, 40,  # RLE packet: 3 x RGBA(10,20,30,40)
+        0x00, 70, 60, 50, 80   # raw packet: 1 x RGBA(50,60,70,80)
     };
     val r: res[Image, DecodeError] = tga_decode(?stream[0], 28, ?tga_pix[0], 4096);
     if (!sel r.ok) { ret 1; }
@@ -387,8 +387,8 @@ test tga_decode__rle_32bit {
 
 test tga_info__refusals {
     var color_mapped: [18]u8;
-    color_mapped[1]  = 1; # color_map_type present
-    color_mapped[2]  = 1; # color-mapped image
+    color_mapped[1]  = 1;  # color_map_type present
+    color_mapped[2]  = 1;  # color-mapped image
     color_mapped[12] = 1;
     color_mapped[14] = 1;
     color_mapped[16] = 8;
@@ -398,7 +398,7 @@ test tga_info__refusals {
     depth16[2]  = 2;
     depth16[12] = 1;
     depth16[14] = 1;
-    depth16[16] = 16; # unsupported depth
+    depth16[16] = 16;  # unsupported depth
     if (refused(tga_info(?depth16[0], 18), DecodeError.unsupported{}) == 0) { ret 2; }
 
     var short_header: [10]u8;
@@ -411,8 +411,8 @@ test tga_decode__right_to_left_flips_columns {
     var stream: [26]u8 = [26]u8{
         0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         2, 0, 1, 0, 32, 0x30,
-        30, 20, 10, 40, # storage col 0 (rightmost) -> RGBA(10,20,30,40)
-        70, 60, 50, 80 # storage col 1 (leftmost)  -> RGBA(50,60,70,80)
+        30, 20, 10, 40,  # storage col 0 (rightmost) -> RGBA(10,20,30,40)
+        70, 60, 50, 80   # storage col 1 (leftmost)  -> RGBA(50,60,70,80)
     };
     val r: res[Image, DecodeError] = tga_decode(?stream[0], 26, ?tga_pix[0], 4096);
     if (!sel r.ok) { ret 1; }

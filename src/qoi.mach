@@ -18,10 +18,10 @@ use std.types.option.opt;
 use std.types.result.res;
 use std.types.size.usize;
 
-val QOI_OP_INDEX: u8 = 0x00; # 00xxxxxx
-val QOI_OP_DIFF:  u8 = 0x40; # 01xxxxxx
-val QOI_OP_LUMA:  u8 = 0x80; # 10xxxxxx
-val QOI_OP_RUN:   u8 = 0xC0; # 11xxxxxx
+val QOI_OP_INDEX: u8 = 0x00;  # 00xxxxxx
+val QOI_OP_DIFF:  u8 = 0x40;  # 01xxxxxx
+val QOI_OP_LUMA:  u8 = 0x80;  # 10xxxxxx
+val QOI_OP_RUN:   u8 = 0xC0;  # 11xxxxxx
 val QOI_OP_RGB:   u8 = 0xFE;
 val QOI_OP_RGBA:  u8 = 0xFF;
 val QOI_MASK_2:   u8 = 0xC0;
@@ -495,9 +495,9 @@ test qoi_encode__run_chunk {
 
     val enc: res[usize, EncodeError] = qoi_encode(?src, ?qoi_buf[0], 4096);
     if (!sel enc.ok)         { ret 1; }
-    if (enc.ok != 23)        { ret 1; } # 14 header + 1 run + 8 end
-    if (qoi_buf[14] != 0xC1) { ret 1; } # QOI_OP_RUN | (2 - 1)
-    if (qoi_buf[22] != 1)    { ret 1; } # end marker terminator
+    if (enc.ok != 23)        { ret 1; }  # 14 header + 1 run + 8 end
+    if (qoi_buf[14] != 0xC1) { ret 1; }  # QOI_OP_RUN | (2 - 1)
+    if (qoi_buf[22] != 1)    { ret 1; }  # end marker terminator
     ret 0;
 }
 
@@ -516,8 +516,8 @@ test qoi_encode__rgb_chunk {
 
     val enc: res[usize, EncodeError] = qoi_encode(?src, ?qoi_buf[0], 4096);
     if (!sel enc.ok)                                                 { ret 1; }
-    if (enc.ok != 26)                                                { ret 1; } # 14 header + 4 rgb + 8 end
-    if (qoi_buf[14] != 0xFE)                                         { ret 1; } # QOI_OP_RGB
+    if (enc.ok != 26)                                                { ret 1; }  # 14 header + 4 rgb + 8 end
+    if (qoi_buf[14] != 0xFE)                                         { ret 1; }  # QOI_OP_RGB
     if (qoi_buf[15] != 10 || qoi_buf[16] != 20 || qoi_buf[17] != 30) { ret 1; }
     ret 0;
 }

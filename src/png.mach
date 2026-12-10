@@ -36,10 +36,10 @@ use std.types.size.usize;
 
 val PNG_SIG_LEN:    usize = 8;
 val PNG_IHDR_LEN:   usize = 13;
-val PNG_CHUNK_OVER: usize = 12; # length + type + crc around every payload
+val PNG_CHUNK_OVER: usize = 12;  # length + type + crc around every payload
 val PNG_STORED_MAX: usize = 65535;
-val PNG_ZLIB_OVER:  usize = 6; # two-byte header plus four-byte Adler-32
-val PNG_FILE_FIXED: usize = 57; # signature, chunk framing, IHDR, and IEND
+val PNG_ZLIB_OVER:  usize = 6;   # two-byte header plus four-byte Adler-32
+val PNG_FILE_FIXED: usize = 57;  # signature, chunk framing, IHDR, and IEND
 val PNG_CHUNK_MAX:  usize = 0x7FFFFFFF;
 
 # the fixed 8-byte PNG signature
@@ -1046,7 +1046,7 @@ var png_raw:       [256]u8;
 #[testing]
 var png_pix:       [256]u8;
 #[testing]
-var png_work:      [33280]u8; # inflate window plus a small raster
+var png_work:      [33280]u8;  # inflate window plus a small raster
 #[testing]
 var png_enc:       [4096]u8;
 #[testing]
@@ -1304,12 +1304,12 @@ test decode_raster__refusals {
     if (step_refused(run_raster(?hdr, ?ctx, ?flt0_raw[0], 26), DecodeError.truncated{}) == 0) { ret 1; }
 
     raw_copy(?png_raw[0], ?flt0_raw[0], 39);
-    png_raw[0] = 5; # only filters 0-4 are defined
+    png_raw[0] = 5;  # only filters 0-4 are defined
     if (step_refused(decode_raster(?hdr, ?ctx, ?png_raw[0], 39, ?png_pix[0]), DecodeError.corrupt{}) == 0) { ret 2; }
 
     test_ctx(?hdr, ?ctx, 4, 2, 8, PNG_COLOR_PALETTE, 0);
     ctx.plte         = ?pal8_plte[0];
-    ctx.plte_entries = 2; # the fixture indexes entries 0-3
+    ctx.plte_entries = 2;  # the fixture indexes entries 0-3
     if (step_refused(run_raster(?hdr, ?ctx, ?pal8_raw[0], 10), DecodeError.corrupt{}) == 0) { ret 3; }
     ret 0;
 }
