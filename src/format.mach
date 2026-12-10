@@ -123,9 +123,9 @@ test detect__signatures {
 
 test detect__tga_header_heuristic {
     var buf: [18]u8;
-    buf[1]  = 0; # color_map_type: none
-    buf[2]  = 2; # image_type: uncompressed truecolor
-    buf[16] = 32; # pixel depth
+    buf[1]  = 0;   # color_map_type: none
+    buf[2]  = 2;   # image_type: uncompressed truecolor
+    buf[16] = 32;  # pixel depth
     if (detects(?buf[0], 18, Format.tga{}) == 0) { ret 1; }
     ret 0;
 }
