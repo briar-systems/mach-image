@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-11
+
+### Changed
+- Requires mach 8 and builds against std 10.9.0 and deflate 0.1.4 (briar-systems/mach#5311). `[project].mach` moves from `^7` to `^8`, and the pins live in `mach.toml` as `pin`, where they were `dep/std` and `dep/deflate` gitlinks. `.gitmodules` is gone and `dep/` is ignored, so `mach dep pull .` realizes them. The API is unchanged.
+
 ## [0.9.0] - 2026-12-03
 
 ### Changed
