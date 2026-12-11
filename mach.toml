@@ -1,7 +1,7 @@
 [project]
 id      = "image"
-version = "0.9.0"
-mach    = "^7"
+version = "0.9.1"
+mach    = "^8"
 src     = "src"
 work    = "out/{target.name}/{profile.name}"
 
@@ -64,7 +64,9 @@ need    = []
 [dep.std]
 git = "https://github.com/briar-systems/mach-std"
 version = "^10.5.0"
+pin = "2f7223e7c4b5ad71385fc4a26095371c84450762"
 
 [dep.deflate]
 git = "https://github.com/briar-systems/mach-deflate"
 version = "^0.1.0"
+pin = "17e3551bd76d44895fb709ea6ab3cbe5da11752d"
